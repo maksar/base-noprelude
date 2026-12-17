@@ -1,6 +1,6 @@
 cabal-version:       2.2
 name:                base-noprelude
-version:             4.21.2.0
+version:             4.22.1.0
 
 synopsis:            "base" package sans "Prelude" module
 homepage:            https://github.com/Holmusk/base-noprelude
@@ -14,7 +14,7 @@ build-type:          Simple
 description:
     This package simplifies defining custom "Prelude"s without having
     to use @-XNoImplicitPrelude@ by re-exporting the full module-hierarchy of
-    the [base-4.21.2.0](https://hackage.haskell.org/package/base-4.21.2.0)
+    the [base-4.22.1.0](https://hackage.haskell.org/package/base-4.22.1.0)
     package /except/ for the "Prelude" module.
     .
     An usage example for such a "Prelude"-replacement is available with
@@ -35,10 +35,10 @@ source-repository head
     location: https://github.com/Holmusk/base-noprelude.git
 
 library
-    build-depends:       base ==4.21.2.0
+    build-depends:       base ==4.22.1.0
     default-language:    Haskell2010
 
-    -- re-exported modules copied from base-4.21.2.0's exposed-modules + reexported-modules, sorted alphabetically
+    -- re-exported modules copied from base-4.22.1.0's exposed-modules + reexported-modules, sorted alphabetically
     reexported-modules:
       , Control.Applicative
       , Control.Arrow
@@ -112,11 +112,11 @@ library
       , Data.String
       , Data.Traversable
       , Data.Tuple
-      , Data.Typeable
       , Data.Type.Bool
       , Data.Type.Coercion
       , Data.Type.Equality
       , Data.Type.Ord
+      , Data.Typeable
       , Data.Unique
       , Data.Version
       , Data.Void
@@ -126,9 +126,9 @@ library
       , Foreign.C
       , Foreign.C.ConstPtr
       , Foreign.C.Error
-      , Foreign.Concurrent
       , Foreign.C.String
       , Foreign.C.Types
+      , Foreign.Concurrent
       , Foreign.ForeignPtr
       , Foreign.ForeignPtr.Safe
       , Foreign.ForeignPtr.Unsafe
@@ -166,7 +166,6 @@ library
       , GHC.Exception
       , GHC.Exception.Type
       , GHC.ExecutionStack
-      , GHC.ExecutionStack.Internal
       , GHC.Exts
       , GHC.Fingerprint
       , GHC.Fingerprint.Type
@@ -183,7 +182,6 @@ library
       , GHC.Integer
       , GHC.Integer.Logarithms
       , GHC.IO
-      , GHC.IOArray
       , GHC.IO.Buffer
       , GHC.IO.BufferedIO
       , GHC.IO.Device
@@ -205,11 +203,11 @@ library
       , GHC.IO.Handle.Text
       , GHC.IO.Handle.Types
       , GHC.IO.IOMode
-      , GHC.IOPort
-      , GHC.IORef
       , GHC.IO.StdHandles
       , GHC.IO.SubSystem
       , GHC.IO.Unsafe
+      , GHC.IOArray
+      , GHC.IORef
       , GHC.IsList
       , GHC.Ix
       , GHC.List
@@ -244,16 +242,14 @@ library
       , GHC.TopHandler
       , GHC.TypeError
       , GHC.TypeLits
-      , GHC.TypeLits.Internal
       , GHC.TypeNats
-      , GHC.TypeNats.Internal
       , GHC.Unicode
       , GHC.Weak
       , GHC.Weak.Finalize
       , GHC.Word
       , Numeric
       , Numeric.Natural
---    , Prelude
+    --   , Prelude
       , System.Console.GetOpt
       , System.CPUTime
       , System.Environment
@@ -278,28 +274,28 @@ library
       , Text.Show.Functions
       , Type.Reflection
       , Type.Reflection.Unsafe
-      , Unsafe.Coerce
+    --   , Unsafe.Coerc
 
     -- OS Specific
     if os(windows)
         reexported-modules:
-          , GHC.IO.Encoding.CodePage.API
-          , GHC.IO.Encoding.CodePage.Table
-          , GHC.Conc.Windows
-          , GHC.Conc.WinIO
           , GHC.Conc.POSIX
           , GHC.Conc.POSIX.Const
-          , GHC.Windows
+          , GHC.Conc.Windows
+          , GHC.Conc.WinIO
           , GHC.Event.Windows
           , GHC.Event.Windows.Clock
           , GHC.Event.Windows.ConsoleEvent
           , GHC.Event.Windows.FFI
           , GHC.Event.Windows.ManagedThreadPool
           , GHC.Event.Windows.Thread
+          , GHC.IO.Encoding.CodePage.API
+          , GHC.IO.Encoding.CodePage.Table
           , GHC.IO.Handle.Windows
-          , GHC.IO.Windows.Handle
           , GHC.IO.Windows.Encoding
+          , GHC.IO.Windows.Handle
           , GHC.IO.Windows.Paths
+          , GHC.Windows
     else
         reexported-modules:
           , GHC.Event
